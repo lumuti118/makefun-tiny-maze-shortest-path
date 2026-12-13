@@ -1,9 +1,9 @@
-from glob import*
-f,=glob('/input/*')
-t=iter(open(f).read().split()[1:]);o=open('/output/'+f[7:-2]+'out','w')
-for r in t:
- r=int(r);w=-~int(next(t));g='#'*w+'#'.join(map(next,[t]*r))+'#'*w;v={g.index('S'):0};q=[*v]
- for p in q:
-  for n in p+1,p-1,p+w,p-w:
-   if g[n]>'#'and n not in v:v[n]=-~v[p];q+=[n]
- o.write(f"{v.get(g.index('E'),-1)}\n")
+import glob;f,=glob.glob('/input/*');t=open(f).read().split();a='';p=1
+while t[p:]:
+ r,w=map(int,t[p:p+2]);w+=1;p+=2;g='#'.join(t[p:p+r])+'#'*w;p+=r;s,e=map(g.index,'SE');d={s:0};q=[s]
+ for x in q:
+  for n in x-1,x+1,x-w,x+w:
+   if g[n]>'#'and n not in d:d[n]=-~d[x];q+=n,
+ a+=f'{d.get(e,-1)}\n'
+open('/output/'+f[7:-2]+'out','w').write(a)
+
